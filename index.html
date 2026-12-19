@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEMORIA – Applied Geology</title>
+<meta name="claude:search" content="MEMORIA is a study app for an Applied Geology course with three preloaded chapters: introduction and geological hazards, mapping and cross-sections, and petrography. Browse concepts with page references, flip flashcards, take chapter quizzes and track progress. Similar to Anki or Quizlet.">
+<style>
+:root{--bg:#f3f6ff;--fg:#0f172a;--mut:#51607f;--card:#fff;--bd:#d3dcfa;--ac:#4f46e5;--ok:#059669;--no:#dc2626;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--fg:#f1f5ff;--mut:#9aa8cc;--card:#151c33;--bd:#2a3560;--ac:#818cf8;--ok:#34d399;--no:#f87171}}
+:root[data-theme="dark"]{--bg:#0b1020;--fg:#f1f5ff;--mut:#9aa8cc;--card:#151c33;--bd:#2a3560;--ac:#818cf8;--ok:#34d399;--no:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.9rem;margin:8px 0 0;letter-spacing:.06em;font-weight:900;background:linear-gradient(90deg,#4f46e5,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}h1 small{display:block;font-size:.8rem;color:var(--mut);letter-spacing:0;font-weight:400}
+nav{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:8px}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem}.fr{color:var(--ac);font-style:italic}.src{font-size:.8rem;color:var(--mut)}
+.pill{font-size:.72rem;border:1px solid var(--bd);border-radius:99px;padding:1px 8px;color:var(--mut)}
+.fc{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:1.15rem;cursor:pointer}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,var(--card))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{font-size:.85rem;color:var(--mut)}
+svg{max-width:100%;height:auto}
+button{font-weight:600;transition:transform .08s}button:active{transform:scale(.97)}.card{box-shadow:0 2px 10px rgba(79,70,229,.08)}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card));text-align:center}
+.fb{margin:12px 0;padding:12px 14px;border-radius:10px;border:2px solid}.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.fb.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--card))}
+.opt{font-weight:500;padding:12px 14px}.bar{margin:10px 0}
+</style></head><body><main>
+<h1>MEMORIA<small>Applied Geology · 3 preloaded chapters · progress saved in this browser</small></h1>
+<nav id="nav"></nav><div id="v"></div>
+<p class="warn" id="foot"></p>
+</main>
+<script>
+// ---------- DATA (extracted from the three PDFs; p = original slide/page number) ----------
+const CH={1:{f:'Chap1-Introduction.pdf',t:'Introduction to Applied Geology'},2:{f:'chapter2-geologicalmapping.pdf',t:'Mapping and Geological Cross-Sections'},3:{f:'chapter3-petrography.pdf',t:'Petrography (slides titled “Chapter 2” in the PDF)'}};
+const K=[
+// Chapter 1
+{c:1,s:'Definitions',t:'Geology',d:'The science (Earth science) of studying the parts of the Earth accessible to observation and formulating hypotheses to reconstruct their history and structure. It is a field science.',p:'2',lv:1},
+{c:1,s:'Definitions',t:'Geological model',d:'The geologist only has partial or indirect observations of the subsoil, so the representation is necessarily interpretative. Its quality depends on the number and quality of observations, the complexity of the geology, and awareness of uncertainties.',p:'3–4',lv:2},
+{c:1,s:'Role of geology',t:'Cause of geotechnical accidents',d:'Most geotechnical accidents are due to the structure being unsuited to the site and to ignorance of the geology, not to errors in geomechanical calculations.',p:'5',lv:2},
+{c:1,s:'1.1 History',t:'Birth of applied geology (engineering geology)',d:'Practised occasionally by scientific geologists (Taramelli, Heim, Schardt, Lugeon, Argand) consulted for transalpine works such as the Simplon railway tunnel (19.823 km, opened 19 May 1906). It individualized in the second part of WWI, developed from the 1940s in the USA and in Western Europe in the 1960s.',p:'6–8',lv:1},
+{c:1,s:'1.2 Tools',t:'Tools of applied geology',d:'Written documentation (reports, maps 1:50,000 geological and 1:25,000 topographic), remote sensing, field observations, geophysics (electrical resistivity, seismic refraction), in situ instrumentation (piezometer, inclinometer), laboratory tests, computing/geomatics (GIS).',p:'10–11',lv:1},
+{c:1,s:'1.3 Hazards',t:'Origins of hazards',d:'Natural: geological (earthquakes, volcanoes, tsunamis, landslides, karst voids), meteorological, spatial (meteorites). Anthropogenic: abandoned mines (subsidence, sinkholes), hydraulic fracturing, forest fires, technological explosions.',p:'14–15',lv:1},
+{c:1,s:'2.1 Earthquakes',t:'Earthquake',d:'Ground vibrations from rock fracturing at depth when accumulated energy reaches the rupture threshold and creates faults. Origins: tectonic (most devastating), volcanic, or human (dam reservoirs, mining, quarry explosions, nuclear tests).',p:'16',lv:1},
+{c:1,s:'2.4 Landslides',t:'Landslide vs slow movements',d:'A landslide is gravitational displacement of ground along a fracture surface, with clear boundaries and a speed much higher than adjacent movements. Slow: subsidence, settlement, swell-shrink of clays. Rapid: collapses, rockfalls, mudflows.',p:'24–25',lv:2},
+{c:1,s:'2.5 Karst',t:'Karst voids',d:'Groundwater erosion forms galleries and caves; surface features include canyons, lapiaz and dolines. Name from Slovenian “Kras” (Dinaric Alps). Mammoth Cave (USA) is the largest network at 520 km.',p:'29',lv:1},
+{c:1,s:'3. Case study',t:'Malpasset dam failure (Fréjus, 1959)',d:'Double-curved arch dam, 66.5 m high, 50 Mm³. Ruptured just after 9 pm on 2 Dec 1959; 423 dead. Cause: sudden failure of the left-bank foundation, not the concrete. Water pressure in one family of discontinuities acted like a jack under a rock wedge bounded by a clay-filled fault with low shear resistance.',p:'31–37',lv:3},
+{c:1,s:'3. Case study',t:'La Clapière landslide (France)',d:'Rock slide in Hercynian gneisses above the Tinée: 600 m drop, 2.4 km wide, 1.2 km², about 50 Mm³. No catastrophic failure, attributed to better drainage of the moving mass reducing hydraulic pressures.',p:'38–41',lv:3},
+// Chapter 2
+{c:2,s:'2.1 Topography',t:'Planimetry vs altimetry',fr:'planimétrie / altimétrie',d:'Planimetry represents 2-D details by plane projection. Altimetry represents terrain relief on a plan or map.',p:'4',lv:1},
+{c:2,s:'2.2 Survey',t:'Topometric calculations',d:'Numerical processing of angle, distance and height-difference observations to get planar coordinates (E, N), elevations (H) and areas.',p:'5',lv:2},
+{c:2,s:'2.2 Scale',t:'Map scale E = Lc / Lt',d:'Ratio of the length on the map (Lc) to the horizontal ground distance (Lt). Example: 1.5 km is 30 cm on a 1:5,000 map and 1.5 cm on a 1:100,000 map. Small scale: 100,000 ≤ E; medium: 10,000–100,000; large: E < 10,000.',p:'8–9',lv:2},
+{c:2,s:'2.2 Relief',t:'Contour lines (isohypses)',fr:'isohypses, équidistance',d:'Intersections of equidistant horizontal planes with the topographic surface: lines of equal elevation. The contour interval depends on the terrain and the map scale.',p:'6, 10',lv:1},
+{c:2,s:'2.3 Geological map',t:'Geological map and its elements',d:'A topographic map showing the outcrops of geological boundaries. It comes with a key and an explanatory note. Rocks are classified by type and above all by age. Sedimentary units use Latin symbols (J, C); magmatic and metamorphic use Greek (γ granite, β basalt).',p:'12–16',lv:1},
+{c:2,s:'2.3 Geological map',t:'Stratum',d:'A unit of sedimentation deposited under relatively stable physical conditions (stratum = layer = bed). It differs from neighbours in grain size, shape, orientation and composition. Stratigraphy studies the sequence of deposits.',p:'17',lv:1},
+{c:2,s:'2.3 Geological map',t:'Direction and dip of strata',fr:'pendage',d:'The geometry of a stratum is set by its direction (strike) and dip (angle and dip direction), measured with a compass and clinometer. Notation example: 30/075.',p:'16, 18',lv:2},
+{c:2,s:'2.4 Structures',t:'Tabular, monocline and folded structures',d:'Tabular: horizontal layers, boundaries parallel to contours. Monocline: inclined layers, boundaries cut contours, straight and parallel on flat relief. Folded: curved boundaries; anticline (oldest layer in centre) and syncline (youngest in centre).',p:'20–24',lv:2},
+{c:2,s:'2.4 Structures',t:'Thickness of a horizontal layer',d:'Equals the elevation difference between its upper and lower contours. Outcrop width is proportional to layer thickness and inversely proportional to the topographic slope.',p:'22',lv:3},
+{c:2,s:'2.4 Structures',t:'Faults on a map',d:'Treated as planes. Types: normal, reverse, dextral and sinistral strike-slip. On a map they cause anomalies in outlines (transverse and strike-slip faults) or deletion or repetition of layers (longitudinal faults).',p:'25',lv:3},
+{c:2,s:'2. Core drilling',t:'Borehole objectives',fr:'sondage / forage',d:'To build a geological cross-section, collect samples for the lab, and measure in situ ground properties. Depths are generally under 100 m, much less than oil exploration.',p:'26',lv:1},
+{c:2,s:'2.1 Drilling types',t:'Destructive vs non-destructive drilling',d:'Destructive: cheap and fast, gives disturbed cuttings, used for geochemistry. Non-destructive: slow and costly, gives undisturbed cores to describe contacts and dips.',p:'27',lv:2},
+{c:2,s:'2.1 Drilling types',t:'Techniques by ground hardness',d:'Soft: hand auger (5 m max), motorized auger (30 m). Soft to medium: percussion rig, thin-walled sampler. Hard: down-the-hole hammer (compressed air 10–25 bar), tricone bit, diamond drilling, sonic drilling.',p:'28–30',lv:2},
+// Chapter 3
+{c:3,s:'2.1 Introduction',t:'Petrography, rock, mineral',d:'Petrography studies rocks by macroscopic physical recognition (colour, shine, texture, density, hardness). A rock is a natural solid made of an assembly of minerals; a mineral is its basic constituent.',p:'2',lv:1},
+{c:3,s:'2.1 Introduction',t:'Mineral definition',d:'A solid at Earth-surface P and T with a defined chemical formula and no carbon-hydrogen association. Monomineral rock: quartz. Polymineral rock: pegmatitic granite. IMA recognized 6,145 species (May 2025).',p:'4',lv:1},
+{c:3,s:'2.1 Introduction',t:'Eight crust elements',d:'Most crust minerals are built from eight elements: O 46.6%, Si 27.7%, Al 8.1%, Fe 5%, Ca 3.6%, Na 2.8%, K 2.6%, Mg 2.1%, others 1.5%.',p:'5',lv:2},
+{c:3,s:'Crystals',t:'Crystal vs glass; 7 crystal systems',d:'A crystal has a defined atomic arrangement and regular shape; a non-crystallized (amorphous) mineral is a glass, e.g. volcanic glass. Systems: cubic, quadratic, hexagonal, rhombic, orthorhombic, monoclinic, triclinic.',p:'9–10',lv:2},
+{c:3,s:'Classification',t:'9 mineral classes',d:'By chemical composition: native elements, sulfides, halides, oxides, hydroxides, sulfates, carbonates, phosphates, silicates.',p:'11',lv:1},
+{c:3,s:'Properties',t:'Mohs hardness',d:'1 talc, 2 gypsum, 3 calcite, 4 fluorite, 5 apatite, 6 K-feldspar, 7 quartz, 8 topaz, 9 corundum, 10 diamond. Nail scratches 1–2; copper coin 3; knife steel 4–5; 6–10 scratch glass.',p:'14',lv:2},
+{c:3,s:'Properties',t:'Density (specific gravity)',d:'Weight relative to the same volume of water. Hydrostatic balance example: 5.2 g in air, 3.3 g in water, so volume = 1.9 and density = 5.2/1.9 ≈ 2.7 (calcite). Classes: <2 light, 2–4 medium, >4 heavy.',p:'15',lv:2},
+{c:3,s:'Properties',t:'Streak, luster, cleavage vs fracture',d:'Streak: colour of the powder on raw porcelain, more consistent than mineral colour. Luster: how light reflects. Cleavage: break along flat faces (muscovite); fracture: irregular surface (conchoidal in obsidian).',p:'18–19',lv:2},
+{c:3,s:'Sedimentary',t:'Sedimentary rocks and diagenesis',d:'Formed at the surface from weathering, transport, deposition or precipitation. Diagenesis is the post-deposition transformation into compact rock (compaction, cementation, porosity loss). Types: detrital, chemical, biochemical.',p:'21–22',lv:2},
+{c:3,s:'Sedimentary',t:'Detrital rocks by grain size',d:'Rudites (>2 mm): breccia (angular) and pudding (rounded). Arenites: sandstones (63 µm–2 mm). Lutites/pelites (<63 µm): silt, clay.',p:'24–25',lv:2},
+{c:3,s:'Magmatic',t:'Plutonic vs volcanic rocks',d:'Plutonic: slow cooling at depth, visible crystals (holocrystalline), e.g. granite, gabbro. Volcanic: rapid cooling at the surface, fine grains or glass (hemicrystalline), e.g. basalt, rhyolite, andesite.',p:'29',lv:1},
+{c:3,s:'Magmatic',t:'Silica content and mafic/felsic',d:'Ultramafic <45% SiO₂, mafic 45–53%, intermediate 53–65%, felsic >65%. Felsic minerals: feldspars, quartz, muscovite. Mafic: olivine, pyroxene, hornblende, biotite.',p:'30–31',lv:2},
+{c:3,s:'Magmatic',t:'Igneous textures',d:'Plutonic: phaneritic, pegmatitic, porphyritic. Volcanic: aphanitic, porphyritic, hyaline (glassy), vesicular (gas cavities).',p:'32–34',lv:2},
+{c:3,s:'Metamorphic',t:'Metamorphism and foliation',d:'Recrystallization of sedimentary or magmatic rock under pressure and temperature. Regional: foliated (slate, schist, gneiss). Contact: non-foliated (hornfels, quartzite, marble, skarn).',p:'35–38',lv:2},
+{c:3,s:'Rock cycle',t:'Rock cycle',d:'Rocks change category given time: weathering, transport, deposition, lithification, metamorphism, melting, crystallization, uplift.',p:'39',lv:1}
+];
+K.forEach((k,i)=>k.id='k'+(i+1));
+const Q0=[
+[1,'What caused most geotechnical accidents according to the course?','Ignorance of geology and unsuitability of the structure to the site',['Errors in geomechanical calculations','Poor concrete quality','Lack of laboratory equipment'],'p.5'],
+[1,'What failed first at Malpasset dam?','The left-bank rock foundation',['The concrete arch itself','The spillway gate','The right-bank abutment'],'pp.34–35'],
+[1,'How many people died in the Malpasset failure?','423',['155','800','3,200'],'p.37'],
+[1,'La Clapière landslide volume is about:','50 Mm³',['1.2 Mm³','600 Mm³','2.4 Mm³'],'p.39'],
+[2,'On a 1:5,000 map, 1.5 km on the ground measures:','30 cm',['1.5 cm','3 cm','15 cm'],'p.8'],
+[2,'Layer boundaries parallel to contour lines indicate:','Tabular (horizontal) structure',['Monocline structure','Folded structure','A strike-slip fault'],'p.21'],
+[2,'The thickness of a horizontal layer equals:','The elevation difference between upper and lower contours',['Its outcrop width','The map scale','The dip angle'],'p.22'],
+[2,'Which drilling gives undisturbed cores?','Non-destructive (coring)',['Destructive','Hand auger cuttings','Down-the-hole cuttings'],'p.27'],
+[3,'Which Mohs mineral has hardness 7?','Quartz',['Calcite','Apatite','Topaz'],'p.14'],
+[3,'Density from 5.2 g in air and 3.3 g in water:','≈ 2.7',['1.6','8.5','1.9'],'p.15'],
+[3,'Felsic magmas have silica content of:','More than 65%',['Less than 45%','45–53%','53–65%'],'p.31'],
+[3,'Limestone transforming under moderate temperature gives:','Marble',['Quartzite','Gneiss','Slate'],'p.38']
+];
+const Q=[
+// ===== CHAPTER 1 =====
+[1,"Geology is described in the course as what kind of science?","A field science","A purely laboratory science|A purely mathematical science|A purely theoretical science","It studies the parts of the Earth accessible to observation and builds hypotheses on their history and structure (p.2)."],
+[1,"A geological model of the subsoil is necessarily...","Interpretative, because observations are partial or indirect","Exact, because boreholes show everything|Identical to the real ground|Purely numerical","The geologist only has partial or indirect observations, so the representation is an interpretation (p.3)."],
+[1,"What does the quality of a geological model depend on?","Number and quality of observations, geological complexity, awareness of uncertainties","Only the project budget|Only the scale of the map|Only the age of the geologist","Those three factors are listed on p.4."],
+[1,"Most geotechnical accidents are due to...","Unsuitability of the structure to the site and ignorance of geology","Errors in geomechanical calculations|Poor quality steel|Lack of computers","Reminder on p.5: the cause is geology being ignored, not calculation errors."],
+[1,"Which two authors recommended subordinating calculation results to experience?","Coulomb and Terzaghi","Heim and Lugeon|Taramelli and Argand|Richter and Mohs","Coulomb and Terzaghi explicitly recommended it (p.5)."],
+[1,"The Simplon tunnel connects...","Brig (Switzerland) and Iselle (Italy)","Paris and Istanbul|Milan and Zagreb|Fréjus and Nice","It lies under the Alps on the Brig–Domodossola line (p.7)."],
+[1,"When did the Simplon tunnel open?","19 May 1906","2 December 1959|19 May 1936|1 January 1886","It opened on 19 May 1906 and stayed the longest railway tunnel until 1982 (p.7)."],
+[1,"Where did applied geology first develop strongly from the 1940s?","In the USA","In Algeria|In Italy|In Japan","It developed from the 1940s in the USA, then in Western Europe in the 1960s (p.8)."],
+[1,"Which is NOT listed among the main areas of application?","Textile manufacturing","Hydrocarbons|Mining|Water sector","The list on p.9: hydrocarbons, mining, water, environment, construction and public works, civil engineering and natural risks."],
+[1,"Which geophysical techniques does the course call well suited to geotechnical engineering?","Electrical resistivity and seismic refraction","Carbon dating and spectroscopy|X-ray diffraction and mass spectrometry|Radar astronomy and sonar fishing","Stated on p.10."],
+[1,"Piezometers and inclinometers are used to...","Monitor ground or structure movements and groundwater","Date rocks|Classify minerals|Draw topographic maps","They are field instrumentation devices (pp.10–11)."],
+[1,"In the 2023 Statista chart, which disaster type was most frequent?","Floods (164)","Storms (164)|Earthquakes (139)|Landslides (164)","Floods 164, storms 139, earthquakes 32, landslides 24 in 2023 (p.13)."],
+[1,"Which is an anthropogenic hazard?","Subsidence above abandoned underground mines","Meteorite fall|Tsunami from a marine earthquake|Volcanic eruption","Anthropogenic origins include abandoned mines, hydraulic fracturing, forest fires and technological explosions (p.14)."],
+[1,"A tsunami is...","A consequence of a marine earthquake","A type of landslide|A meteorological phenomenon|A karst collapse","It is listed under internal geodynamics (p.15)."],
+[1,"Landslides belong to which category?","External geodynamics","Internal geodynamics|Spatial origin|Anthropogenic only","Internal: earthquake, volcano, tsunami. External: landslides and karst voids (p.15)."],
+[1,"Which eruption destroyed Pompeii?","Vesuvius, AD 79","Krakatoa, 1883|Tambora, 1815|Fuego, 2018","Vesuvius erupted on 24 August 79 (p.20)."],
+[1,"Which volcanic eruption in the course killed the most people?","Tambora, 1815 (92,000)","Krakatoa, 1883 (92,000)|Nevado del Ruiz, 1985 (92,000)|Vesuvius, 79 (92,000)","Tambora 92,000; Krakatoa 36,000; Nevado del Ruiz 28,000 (p.22)."],
+[1,"What distinguishes a landslide from other ground movements?","Clear boundaries and a much higher displacement speed","It is always slow|It only occurs in sand|It has no fracture surface","Stated on p.24."],
+[1,"Swell-shrink phenomena are linked to...","Moisture changes in highly clayey soils","Collapse of mine galleries|Glacier melting|Earthquake liquefaction","Clays retain water, then shrink in drought (p.25)."],
+[1,"Collapses result from...","Sudden rupture of pre-existing natural or artificial cavities","Slow volume reduction of peat|Moisture changes in clay|Rock slide on a slope","They are rapid, discontinuous movements, e.g. karst or mine collapses (p.25)."],
+[1,"What happened in Niigata (1964)?","Liquefaction of unconsolidated sand during the earthquake","A dam burst|A karst collapse|A volcanic eruption","Shaking caused liquefaction with compaction and sand volcanoes (p.26)."],
+[1,"The world's largest karst network, Mammoth Cave (USA), measures about...","520 km","52 km|5,200 km|20 km","Stated on p.29."],
+[1,"What was the height of Malpasset dam above its foundation?","66.5 m","102.5 m|222 m|7 m","102.5 NGF is the crest elevation, 222 m the crest length, 7 m the base thickness (p.32)."],
+[1,"When did Malpasset dam rupture?","2 December 1959, just after 9 pm","17 January 1995|11 March 2011|1 April 1952","p.34."],
+[1,"How many people died in the Malpasset disaster?","423","155|800|3,200","155 buildings were destroyed and 800 damaged; 3,200 ha of land were affected (p.37)."],
+[1,"What was the real cause of the Malpasset failure?","Sudden failure of the left-bank rock foundation","Internal erosion of the foundation|Failure of the concrete arch itself|Earthquake shaking","It was a rock mechanics problem (p.35)."],
+[1,"Which two discontinuity families caused the Malpasset wedge failure?","Foliation planes and a major clay-filled fault","Two parallel faults with sand|Bedding planes and karst voids|Two joints filled with gypsum","Water pressure in the foliation acted like a jack under the wedge, and the clay fault had low shear resistance (p.35)."],
+[1,"La Clapière landslide has a vertical drop of about...","600 m (NGF 1100 to 1700)","60 m|6,000 m|150 m","Width 2.4 km, area 1.2 km² (p.39)."],
+[1,"Why did La Clapière not fail catastrophically?","Better drainage of the moving mass reduced hydraulic pressures","The slope is horizontal|The rock is limestone|The glacier still supports it","Cumulative deformation improved drainage (p.40)."],
+// ===== CHAPTER 2 =====
+[2,"Topography observes which features of the ground?","Horizontal and vertical position, shape and dimensions","Only rock ages|Only soil chemistry|Only groundwater level","p.4."],
+[2,"Planimetry is...","Representation of 2-D details by plane projection","Representation of relief|Measurement of rock hardness|Dating of strata","Altimetry is the one that represents relief (p.4)."],
+[2,"Altimetry is...","Representation of terrain relief on a plan or map","Plane projection of 2-D details|Measurement of map scale|Drilling of boreholes","p.4."],
+[2,"Topometric calculations give...","Coordinates E and N, elevations H and areas","Rock ages|Dip direction only|Mineral hardness","They process angle, distance and height-difference observations (p.5)."],
+[2,"Isohypses are...","Lines of equal elevation","Lines of equal rock age|Fault traces|Lines of equal dip","Also called contour lines or hypsometric curves (p.6)."],
+[2,"The choice of contour interval depends on...","The type of terrain and the map scale","The age of the rocks|The number of faults|The drilling method","p.6 and p.10."],
+[2,"The scale formula is...","E = Lc / Lt (map length over ground length)","E = Lt / Lc|E = Lc × Lt|E = Lc − Lt","Lc is on the map, Lt on the ground (p.8)."],
+[2,"Two points 1 km apart on the ground are 1 cm apart on the map. The scale is...","1/100,000","1/10,000|1/1,000|1/1,000,000","1 km = 100,000 cm (p.8)."],
+[2,"At 1/5,000, a ground distance of 1.5 km measures...","30 cm","1.5 cm|3 cm|15 cm","150,000 cm ÷ 5,000 = 30 cm (p.8)."],
+[2,"Which is a large-scale map?","1:5,000","1:100,000|1:250,000|1:1,000,000","Large scale means E below 10,000 (p.9)."],
+[2,"A topographic profile is the basis for...","The geological cross-section","The explanatory note|The stratigraphic scale|Core logging","p.11."],
+[2,"A geological map is...","A topographic map showing intersections of geological boundaries with the surface","A map of tectonic plates only|A drawing of the deep subsoil|A map of roads","p.15."],
+[2,"On geological maps, rocks are classified above all by...","Their age","Their colour|Their hardness|Their density","p.13."],
+[2,"Which symbols are used for magmatic and metamorphic rocks?","Greek letters (γ granite, β basalt)","Latin letters (J, C)|Numbers only|Arrows","Sedimentary rocks use Latin symbols (p.13)."],
+[2,"Stage names ending in “-ien” refer to...","French localities defined as stratotypes","Greek mountains|Latin rock names|Algerian basins","p.13."],
+[2,"A stratum is also called...","A layer or a bed","A vein|A fault|A fold","A mineralised vein is not a stratum (p.17)."],
+[2,"Stratigraphy is the science that studies...","The sequence of sedimentary deposits","Rock hardness|Magma cooling|Mineral crystals","p.17."],
+[2,"In a tabular structure the layer boundaries...","Run parallel to the contour lines","Cut the contour lines|Are straight and inclined|Are always folded","Horizontal layers (pp.20–21)."],
+[2,"In a monocline structure the layer boundaries...","Intersect the contour lines","Are parallel to contours|Form circles|Do not exist","Inclined layers (p.21)."],
+[2,"A folded structure shows...","Curved layer boundaries","Horizontal boundaries|Straight parallel boundaries|No boundaries","p.20."],
+[2,"In an anticline, the central band is made of...","The oldest layer","The youngest layer|Granite|Clay only","In a syncline it is the youngest layer (p.24)."],
+[2,"The thickness of a horizontal layer on a map equals...","The elevation difference between its upper and lower contours","Its outcrop width|The map scale|The dip angle","p.22."],
+[2,"Outcrop width of a horizontal layer is...","Proportional to thickness and inversely proportional to slope","Proportional to slope|Independent of thickness|Equal to the dip","p.22."],
+[2,"In a monocline, the dip direction goes from...","Older strata toward younger strata","Younger toward older|East to west|The top of the hill to the valley","p.23."],
+[2,"Longitudinal faults on a map cause...","Deletion or repetition of layers","Anomalies in outlines only|Folds|Contour shifts","Transverse and strike-slip faults cause anomalies in outlines (p.25)."],
+[2,"Borehole depths in engineering are generally...","Less than 100 m","More than 1 km|Exactly 5 m|More than 5 km","Much shallower than oil exploration (p.26)."],
+[2,"Which is NOT a borehole objective?","Dating the Earth's formation","Building a geological cross-section|Collecting samples for the lab|Measuring in-situ ground properties","p.26."],
+[2,"Destructive drilling gives...","Disturbed cuttings; it is cheap and fast","Intact cores; it is slow|Intact cores; it is cheap|No samples at all","Non-destructive coring gives undisturbed cores (p.27)."],
+[2,"Maximum depths of hand auger and motorized auger are...","5 m and 30 m","30 m and 100 m|1 m and 5 m|50 m and 80 m","p.28."],
+[2,"Down-the-hole drilling uses compressed air at...","10 to 25 bar","1 to 2 bar|100 to 250 bar|0.1 bar","It is the most efficient method for very hard rock (p.30)."],
+// ===== CHAPTER 3 =====
+[3,"Petrography studies rocks mainly through...","Macroscopic physical recognition","Seismic profiles|Radiometric dating|Satellite images","Colour, shine, texture, density, hardness (p.2)."],
+[3,"A rock is...","A natural solid made of an assembly of minerals","A single atom|Always a single crystal|A liquid","p.2."],
+[3,"Which rocks are called exogenous?","Sedimentary rocks","Magmatic rocks|Metamorphic rocks|Plutonic rocks","Magmatic and metamorphic are endogenous (p.3)."],
+[3,"A mineral is defined as...","A solid with a defined chemical formula and no carbon-hydrogen association","Any liquid in the crust|A rock with fossils|A substance with C–H bonds","p.4."],
+[3,"How many mineral species does the IMA recognize (May 2025)?","6,145","145|61,450|about 12","But only about a dozen are the most abundant (p.4)."],
+[3,"Which element is the most abundant in the crust?","Oxygen (46.6%)","Silicon (46.6%)|Aluminium (46.6%)|Iron (46.6%)","Silicon is second with 27.7% (p.5)."],
+[3,"A non-crystallized (amorphous) mineral is called...","A glass","A crystal|A twin|A cleavage","E.g. volcanic glass (p.9)."],
+[3,"The cubic system is defined by...","a = b = c and all angles 90°","a = b ≠ c and γ = 120°|a ≠ b ≠ c and all angles 90°|a ≠ b ≠ c and angles ≠ 90°","Example: pyrite (p.10)."],
+[3,"Which system has γ = 120°?","Hexagonal","Cubic|Monoclinic|Triclinic","Example: apatite (p.10)."],
+[3,"Quartz (SiO₂) belongs to which mineral class?","Silicates","Oxides|Carbonates|Halides","Calcite is a carbonate and halite a halide (p.11)."],
+[3,"Which mineral has Mohs hardness 7?","Quartz","Calcite|Apatite|Topaz","Calcite is 3, apatite 5, topaz 8 (p.14)."],
+[3,"A fingernail can scratch...","Talc and gypsum","Calcite and fluorite|Quartz|Diamond","Hardness 1–2 (p.14)."],
+[3,"Weight in air 5.2 g, in water 3.3 g. The density is about...","2.7","1.6|8.5|1.9","Volume = 5.2 − 3.3 = 1.9; density = 5.2 ÷ 1.9 ≈ 2.7 (p.15)."],
+[3,"The streak of a mineral is...","The colour of its powder on raw porcelain","Its surface shine|Its hardness|Its crystal shape","It is often more consistent than the mineral colour (p.18)."],
+[3,"Flat break faces are called...","Cleavage","Fracture|Luster|Streak","Obsidian shows conchoidal fracture (p.19)."],
+[3,"Diagenesis is...","The transformation of sediments into compact sedimentary rock","Melting of rock|Cooling of lava|Recrystallization under pressure","Compaction and cementation (p.21)."],
+[3,"The three types of sedimentary rock are...","Detrital, chemical and biochemical","Plutonic, volcanic and metamorphic|Felsic, mafic and ultramafic|Foliated, granoblastic and porphyroblastic","p.22."],
+[3,"Detrital rocks are classified by...","Grain size","Colour|Crystal system|Hardness","Rudites >2 mm, arenites 63 µm–2 mm, lutites <63 µm (p.24)."],
+[3,"A conglomerate with angular blocks is called...","Breccia","Pudding|Sandstone|Pelite","Rounded blocks give a pudding (p.24)."],
+[3,"The coal series from lowest to highest rank is...","Peat, lignite, bituminous coal, anthracite","Anthracite, lignite, peat, bituminous|Lignite, peat, anthracite, bituminous|Bituminous, peat, anthracite, lignite","p.26."],
+[3,"Evaporites such as halite and gypsum are...","Chemical sedimentary rocks","Detrital rocks|Metamorphic rocks|Volcanic rocks","They precipitate from supersaturated brine (p.27)."],
+[3,"Plutonic rocks are characterized by...","Slow cooling at depth and visible crystals","Rapid cooling and glass|Formation by weathering|Foliation","E.g. granite and gabbro, holocrystalline (p.29)."],
+[3,"Volcanic rocks cool...","Abruptly at the surface, giving fine grains","Slowly at depth|Under high pressure|After burial","E.g. basalt, rhyolite, andesite (p.29)."],
+[3,"Felsic magmas have a silica content of...","More than 65%","Less than 45%|45–53%|53–65%","Ultramafic <45, mafic 45–53, intermediate 53–65 (p.31)."],
+[3,"Which minerals are mafic?","Olivine, pyroxene, hornblende, biotite","Quartz, muscovite, alkali feldspar|Calcite, gypsum, halite|Pyrite, galena, gold","Quartz and feldspars are felsic (p.30)."],
+[3,"Porphyritic texture means...","Large crystals (phenocrysts) in a finer groundmass","Only glass|Only gas cavities|Parallel mica layers","pp.32–34."],
+[3,"Pegmatitic texture has grains...","Several centimetres in diameter","Invisible to the eye|Under 63 µm|Glassy","p.32."],
+[3,"Metamorphism is caused by...","Pressure and temperature","Weathering and erosion|Cooling of lava only|Evaporation","It recrystallizes sedimentary or magmatic rocks (p.35)."],
+[3,"Limestone under moderate temperature becomes...","Marble","Quartzite|Gneiss|Slate","Sandstone gives quartzite (p.38)."],
+[3,"Eclogite is...","A porphyroblastic rock with garnet and pyroxene","A foliated slate|A volcanic glass|An evaporite","Formed by regional metamorphism at high P and T (p.38)."]
+].map(a=>[a[0],a[1],a[2],a[3].split('|'),a[4]]);
+// ---------- STATE ----------
+let S={known:{},quiz:{}};
+try{S=JSON.parse(localStorage.getItem('memoria')||'')||S}catch(e){}
+if(!S.v){S.quiz={};S.v=2}
+const save=()=>{try{localStorage.setItem('memoria',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let tab='learn',ch=1,fi=0,flip=false;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function nav(){$('nav').innerHTML=[['learn','Chapters'],['cards','Flashcards'],['quiz','Quiz'],['prog','Progress']].map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';fi=0;flip=false;render()">${l}</button>`).join('')}
+function chSel(){return '<div class="row">'+[1,2,3].map(n=>`<button class="${ch==n?'on':''}" onclick="ch=${n};fi=0;flip=false;render()">Chapter ${n}</button>`).join('')+`</div><p class="src">${esc(CH[ch].t)} · source: ${CH[ch].f}</p>`}
+function render(){nav();let h='';if(tab=='quiz'){return renderQuiz()}
+ if(tab=='learn'){h=chSel();let last='';K.filter(k=>k.c==ch).forEach(k=>{if(k.s!=last){h+=`<h4>${esc(k.s)}</h4>`;last=k.s}
+  h+=`<div class="card"><h3>${esc(k.t)} <span class="pill">level ${k.lv}</span></h3>${k.fr?`<div class="fr">${esc(k.fr)}</div>`:''}<div>${esc(k.d)}</div><div class="src">Source: Chapter ${k.c}, page ${k.p}</div><div class="row"><button onclick="mark('${k.id}',1)">${S.known[k.id]?'✓ Known':'Mark as known'}</button></div></div>`});
+  if(ch==1)h+=cs1();}
+ if(tab=='cards'){h=chSel();const L=K.filter(k=>k.c==ch);const k=L[fi%L.length];
+  h+=`<div class="card fc" onclick="flip=!flip;render()">${flip?`<div>${esc(k.d)}<div class="src">Chapter ${k.c}, page ${k.p}</div></div>`:`<b>${esc(k.t)}</b>`}</div><div class="row"><button onclick="fi=(fi+L.length-1)%L.length;flip=false;render()">←</button><span>${fi%L.length+1}/${L.length}</span><button onclick="fi++;flip=false;render()">→</button><button onclick="mark('${k.id}',1);fi++;flip=false;render()">I knew it</button></div><p class="warn">Tap the card to flip. Try to explain it in your own words first (Feynman method).</p>`}
+ if(tab=='quiz'){h=chSel();const L=Q.map((q,i)=>[q,i]).filter(([q])=>q[0]==ch);L.forEach(([q,i])=>{h+=`<div class="card"><b>${esc(q[1])}</b>`+opts(q,i)+`<div class="src">Source: Chapter ${q[0]}, ${q[4]}</div></div>`})}
+ if(tab=='prog'){h='<h3>Progress</h3>';[1,2,3].forEach(n=>{const L=K.filter(k=>k.c==n),a=L.filter(k=>S.known[k.id]).length,Z=Q.filter(q=>q[0]==n),qa=Z.filter((q,j)=>S.quiz[Q.indexOf(q)]=='ok').length;
+  h+=`<div class="card"><b>Chapter ${n}: ${esc(CH[n].t)}</b><p class="src">Concepts known ${a}/${L.length} · Quiz correct ${qa}/${Z.length}</p><div class="bar"><i style="width:${100*a/L.length}%"></i></div></div>`});
+  h+='<button onclick="if(confirm_()){S={known:{},quiz:{}};save();render()}">Reset progress</button>'}
+ $('v').innerHTML=h;$('foot').innerHTML='Content extracted from the three course PDFs; page numbers are the PDF slide numbers.'}
+function confirm_(){return true}
+let qlist=null,qch=0,qpos=0,qsc=0,qst=0,qsel=null,qopts=[];
+function qStart(w){qch=ch;qlist=Q.map((q,i)=>i).filter(i=>Q[i][0]==ch&&(!w||S.quiz[i]=='bad')).sort(()=>Math.random()-.5);qpos=0;qsc=0;qst=0;qsel=null;if(!qlist.length){qlist=null}else qNew();render()}
+function qNew(){const q=Q[qlist[qpos]];qopts=[q[2],...q[3]].sort(()=>Math.random()-.5)}
+function qPick(j){if(qsel!==null)return;qsel=qopts[j];const i=qlist[qpos],ok=qsel==Q[i][2];S.quiz[i]=ok?'ok':'bad';qsc+=ok?1:0;qst=ok?qst+1:0;save();render()}
+function qNext(){qpos++;qsel=null;if(qpos<qlist.length)qNew();render()}
+function renderQuiz(){let h=chSel();if(qch!=ch)qlist=null;
+ if(!qlist){const tot=Q.filter(q=>q[0]==ch).length,bad=Q.filter((q,i)=>q[0]==ch&&S.quiz[i]=='bad').length,ok=Q.filter((q,i)=>q[0]==ch&&S.quiz[i]=='ok').length;
+  h+=`<div class="card hero"><h3 style="font-size:1.3rem">Chapter ${ch} quiz ⚡</h3><p>${tot} questions. Get one wrong and you see the correct answer, why, and the page to review.</p><div class="row" style="justify-content:center"><button class="on" onclick="qStart(0)">Start</button>${bad?`<button onclick="qStart(1)">Retry my ${bad} mistakes</button>`:''}</div><p class="src">Correct so far: ${ok}/${tot}</p></div>`}
+ else if(qpos>=qlist.length){const pc=Math.round(100*qsc/qlist.length);h+=`<div class="card hero"><h3 style="font-size:1.4rem">${pc>=80?'🏆 Excellent!':pc>=50?'👍 Getting there':'💪 Keep going'}</h3><p style="font-size:1.6rem"><b>${qsc}/${qlist.length}</b> · ${pc}%</p><div class="row" style="justify-content:center"><button class="on" onclick="qStart(0)">Try again</button><button onclick="qStart(1)">Retry mistakes</button><button onclick="qlist=null;render()">Back</button></div></div>`}
+ else{const q=Q[qlist[qpos]];h+=`<div class="row"><span class="pill">Question ${qpos+1}/${qlist.length}</span><span class="pill">Score ${qsc}</span><span class="pill">🔥 ${qst}</span></div><div class="bar"><i style="width:${100*qpos/qlist.length}%"></i></div><div class="card"><b>${esc(q[1])}</b>`;
+  h+=qopts.map((t,j)=>{let c='';if(qsel!==null){if(t==q[2])c='ok';else if(t==qsel)c='no'}return `<button class="opt ${c}" onclick="qPick(${j})">${esc(t)}</button>`}).join('');
+  if(qsel!==null){const ok=qsel==q[2];h+=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ Correct!':'❌ Not quite.'}</b>${ok?'':`<br>Correct answer: <b>${esc(q[2])}</b>`}<br>${esc(q[4])}<div class="src">Chapter ${q[0]}</div></div><button class="on" onclick="qNext()">${qpos+1<qlist.length?'Next →':'See results'}</button>`}
+  h+='</div>'}
+ $('v').innerHTML=h}
+function opts(q,i){const all=[q[2],...q[3]].map((t,j)=>[t,j]).sort((a,b)=>((a[1]*7+i*3)%5)-((b[1]*7+i*3)%5));const st=S.quiz[i];
+ return all.map(([t,j])=>{let c='';if(st&&S.pick&&S.pick[i]!==undefined){if(j==0)c='ok';else if(S.pick[i]==j)c='no'}return `<button class="opt ${c}" onclick="ans(${i},${j})">${esc(t)}</button>`}).join('')}
+function ans(i,j){S.pick=S.pick||{};if(S.pick[i]!==undefined)return;S.pick[i]=j;S.quiz[i]=j==0?'ok':'bad';save();render()}
+function mark(id){S.known[id]=1;save();render()}
+// Diagram: Malpasset failure mechanism (recreated from Ch.1 p.36)
+function cs1(){return `<div class="card"><h3>Diagram: Malpasset failure mechanism <span class="pill">p.35–36</span></h3><svg viewBox="0 0 320 190" role="img" aria-label="Dam on schistose rock with fracture, clay-filled fault and rock wedge"><rect x="0" y="0" width="320" height="30" fill="#4a7fc1" opacity=".35"/><text x="6" y="20" font-size="11" fill="currentColor">Lake</text><path d="M0 60 L120 80 L260 100 L320 90 L320 190 L0 190Z" fill="none" stroke="currentColor"/><rect x="112" y="25" width="26" height="80" fill="#999"/><path d="M90 75 L138 150 L300 85" fill="#b4501e" opacity=".25" stroke="#b4501e"/><path d="M110 190 L320 80" stroke="currentColor" stroke-width="5" opacity=".6"/><text x="150" y="170" font-size="10" fill="currentColor">Clay-filled fault (low shear resistance)</text><text x="8" y="95" font-size="10" fill="currentColor">Discontinuity: infiltration pressure</text><text x="165" y="115" font-size="10" fill="#b4501e">Rock wedge lifts</text></svg><div class="src">Schematic, simplified from the original figure: water pressure in the upstream discontinuities cannot drain and acts like a jack under the wedge.</div></div>`}
+render();
+</script></body></html>
